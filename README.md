@@ -14,7 +14,7 @@
 
 - `case/` OpenSCAD model (`macropad.scad`), exported STLs in `stl/`, earlier versions in `old/`, laser-cut DXFs I started from in `reference/`
 - `firmware/macropad/` QMK keyboard, `firmware/macropad_default.uf2` is the current build
-- `docs/matrix.html` wiring plan (also published as an artifact), `docs/assembly.png`
+- `docs/matrix.html` wiring plan, [viewable here](https://ciarancoffey.github.io/macropad/), and `docs/assembly.png`
 
 ## Parts
 
