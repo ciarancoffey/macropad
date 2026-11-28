@@ -1,0 +1,311 @@
+<title>Macropad Matrix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: one drawing-sheet column. Full-width wiring plan first, then detail plates, net table, build notes. */
+:root {
+  --bg:#e9ece8; --surface:#f7f8f5; --ink:#1d2430; --muted:#5b6560; --rule:#c5ccc6; --accent:#2f6b45; --codebg:#eef0ec;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme:dark; --bg:#141917; --surface:#1c2320; --ink:#e4e9e5; --muted:#9aa59f; --rule:#34403a; --accent:#7cc496; --codebg:#1c2320; }
+}
+:root[data-theme="dark"] { color-scheme:dark; --bg:#141917; --surface:#1c2320; --ink:#e4e9e5; --muted:#9aa59f; --rule:#34403a; --accent:#7cc496; --codebg:#1c2320; }
+body { background:var(--bg); color:var(--ink); font:15px/1.55 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:28px 56px; }
+.wrap { max-width:1100px; margin:0 auto; display:flex; flex-direction:column; gap:28px; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:12px 32px; border-bottom:2px solid var(--ink); padding-bottom:12px; }
+h1 { font:700 clamp(28px,4vw,40px)/1.05 var(--display); margin:0; letter-spacing:.01em; text-wrap:balance; }
+h2 { font:700 20px/1.2 var(--display); margin:0 0 10px; letter-spacing:.02em; }
+.meta { font:12px/1.5 var(--mono); color:var(--muted); display:grid; grid-template-columns:auto auto; gap:2px 14px; }
+.meta b { color:var(--ink); font-weight:600; }
+p { margin:0; max-width:68ch; }
+.lede { color:var(--muted); }
+figure { margin:0; min-width:0; }
+.sheet { background:#fbfaf6; border:1px solid var(--rule); border-radius:6px; overflow-x:auto; }
+.sheet svg { display:block; width:100%; height:auto; }
+.sheet svg.wiring { min-width:780px; }
+figcaption { font-size:13.5px; color:var(--muted); margin-top:8px; max-width:90ch; }
+.plates { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:24px; align-items:start; }
+.plates > div { min-width:0; display:flex; flex-direction:column; gap:14px; }
+ol { margin:0; padding-left:22px; display:flex; flex-direction:column; gap:6px; max-width:80ch; }
+.tbl { overflow-x:auto; border:1px solid var(--rule); border-radius:6px; background:var(--surface); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; font-variant-numeric:tabular-nums; }
+th,td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--rule); vertical-align:top; }
+th { font:600 11px/1.3 var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+tr:last-child td { border-bottom:0; }
+td.net { font:600 13px var(--mono); }
+td.keys { font-family:var(--mono); font-size:12.5px; }
+td.n { text-align:right; }
+.note { border-left:3px solid var(--accent); padding:4px 0 4px 14px; max-width:80ch; }
+code { font-family:var(--mono); font-size:.92em; }
+pre { margin:0; padding:12px 14px; background:var(--codebg); border:1px solid var(--rule); border-radius:6px; overflow-x:auto; font:12.5px/1.5 var(--mono); }
+</style>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Macropad Matrix</h1>
+    <p class="lede">Wiring plan for the 3 × 3 MX macropad, drawn from above as if the case were transparent. The USB side is the back wall at the top.</p>
+  </div>
+  <div class="meta"><span>Matrix</span><b>3 rows × 3 columns</b><span>Pins</span><b>6 of 7 bottom-edge GPIO</b><span>Diodes</span><b>COL2ROW, band → row</b><span>MCU</span><b>RP2040, 23.5 × 18 mm</b></div>
+</header>
+
+<figure>
+  <div class="sheet"><svg class="wiring" viewBox="0 0 920 612" role="img" aria-label="Wiring plan of the 3 by 3 macropad: three column wires, three row wires, one switch and one diode per key" font-family="IBM Plex Mono, ui-monospace, monospace">
+<rect width="920" height="612" fill="#fbfaf6"/>
+<text x="460.0" y="22" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="#4a5450">BACK WALL · USB SIDE</text>
+<path d="M96,204 H142 a8,8 0 0 1 16,0 H372 a8,8 0 0 1 16,0 H602 a8,8 0 0 1 16,0 H810" fill="none" stroke="#2c5ea8" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="96" cy="204" r="3.8" fill="#2c5ea8"/>
+<text x="18" y="201" font-size="14" font-weight="600" fill="#2c5ea8">R0</text>
+<text x="18" y="217" font-size="11" fill="#4a5450">GP8</text>
+<path d="M96,374 H142 a8,8 0 0 1 16,0 H372 a8,8 0 0 1 16,0 H602 a8,8 0 0 1 16,0 H810" fill="none" stroke="#7448a8" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="96" cy="374" r="3.8" fill="#7448a8"/>
+<text x="18" y="371" font-size="14" font-weight="600" fill="#7448a8">R1</text>
+<text x="18" y="387" font-size="11" fill="#4a5450">GP9</text>
+<path d="M96,544 H810" fill="none" stroke="#23863b" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="96" cy="544" r="3.8" fill="#23863b"/>
+<text x="18" y="541" font-size="14" font-weight="600" fill="#23863b">R2</text>
+<text x="18" y="557" font-size="11" fill="#4a5450">GP10</text>
+<line x1="150" y1="74" x2="150" y2="469" stroke="#c8323f" stroke-width="2.4"/>
+<circle cx="150" cy="74" r="3.8" fill="#c8323f"/>
+<text x="150" y="46" text-anchor="middle" font-size="14" font-weight="600" fill="#c8323f">C0</text>
+<text x="150" y="61" text-anchor="middle" font-size="11" fill="#4a5450">GP13</text>
+<line x1="380" y1="74" x2="380" y2="469" stroke="#c47a00" stroke-width="2.4"/>
+<circle cx="380" cy="74" r="3.8" fill="#c47a00"/>
+<text x="380" y="46" text-anchor="middle" font-size="14" font-weight="600" fill="#c47a00">C1</text>
+<text x="380" y="61" text-anchor="middle" font-size="11" fill="#4a5450">GP12</text>
+<line x1="610" y1="74" x2="610" y2="469" stroke="#00808c" stroke-width="2.4"/>
+<circle cx="610" cy="74" r="3.8" fill="#00808c"/>
+<text x="610" y="46" text-anchor="middle" font-size="14" font-weight="600" fill="#00808c">C2</text>
+<text x="610" y="61" text-anchor="middle" font-size="11" fill="#4a5450">GP11</text>
+<line x1="150" y1="129" x2="190" y2="129" stroke="#c8323f" stroke-width="2.4"/>
+<circle cx="150" cy="129" r="3.4" fill="#c8323f"/>
+<rect x="190" y="101" width="90" height="56" rx="5" fill="#ffffff" stroke="#9aa39c" stroke-width="1.2"/>
+<rect x="200" y="110" width="70" height="38" rx="3" fill="#f3f4f1" stroke="#d3d7d2"/>
+<text x="235" y="137" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2430">Mute</text>
+<text x="194" y="98" font-size="9" fill="#4a5450">SW1</text>
+<polyline points="280,129 310,129 310,157" fill="none" stroke="#4a5450" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="300,157 320,157 310,176" fill="#ffffff" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="300" y1="176" x2="320" y2="176" stroke="#1d2430" stroke-width="3"/>
+<line x1="310" y1="176" x2="310" y2="204" stroke="#2c5ea8" stroke-width="2.4"/>
+<circle cx="310" cy="204" r="3.6" fill="#2c5ea8"/>
+<text x="326" y="171" font-size="10" fill="#4a5450">D1</text>
+<line x1="380" y1="129" x2="420" y2="129" stroke="#c47a00" stroke-width="2.4"/>
+<circle cx="380" cy="129" r="3.4" fill="#c47a00"/>
+<rect x="420" y="101" width="90" height="56" rx="5" fill="#ffffff" stroke="#9aa39c" stroke-width="1.2"/>
+<rect x="430" y="110" width="70" height="38" rx="3" fill="#f3f4f1" stroke="#d3d7d2"/>
+<text x="465" y="137" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2430">Vol−</text>
+<text x="424" y="98" font-size="9" fill="#4a5450">SW2</text>
+<polyline points="510,129 540,129 540,157" fill="none" stroke="#4a5450" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="530,157 550,157 540,176" fill="#ffffff" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="530" y1="176" x2="550" y2="176" stroke="#1d2430" stroke-width="3"/>
+<line x1="540" y1="176" x2="540" y2="204" stroke="#2c5ea8" stroke-width="2.4"/>
+<circle cx="540" cy="204" r="3.6" fill="#2c5ea8"/>
+<text x="556" y="171" font-size="10" fill="#4a5450">D2</text>
+<line x1="610" y1="129" x2="650" y2="129" stroke="#00808c" stroke-width="2.4"/>
+<circle cx="610" cy="129" r="3.4" fill="#00808c"/>
+<rect x="650" y="101" width="90" height="56" rx="5" fill="#ffffff" stroke="#9aa39c" stroke-width="1.2"/>
+<rect x="660" y="110" width="70" height="38" rx="3" fill="#f3f4f1" stroke="#d3d7d2"/>
+<text x="695" y="137" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2430">Vol+</text>
+<text x="654" y="98" font-size="9" fill="#4a5450">SW3</text>
+<polyline points="740,129 770,129 770,157" fill="none" stroke="#4a5450" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="760,157 780,157 770,176" fill="#ffffff" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="760" y1="176" x2="780" y2="176" stroke="#1d2430" stroke-width="3"/>
+<line x1="770" y1="176" x2="770" y2="204" stroke="#2c5ea8" stroke-width="2.4"/>
+<circle cx="770" cy="204" r="3.6" fill="#2c5ea8"/>
+<text x="786" y="171" font-size="10" fill="#4a5450">D3</text>
+<line x1="150" y1="299" x2="190" y2="299" stroke="#c8323f" stroke-width="2.4"/>
+<circle cx="150" cy="299" r="3.4" fill="#c8323f"/>
+<rect x="190" y="271" width="90" height="56" rx="5" fill="#ffffff" stroke="#9aa39c" stroke-width="1.2"/>
+<rect x="200" y="280" width="70" height="38" rx="3" fill="#f3f4f1" stroke="#d3d7d2"/>
+<text x="235" y="307" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2430">Prev</text>
+<text x="194" y="268" font-size="9" fill="#4a5450">SW4</text>
+<polyline points="280,299 310,299 310,327" fill="none" stroke="#4a5450" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="300,327 320,327 310,346" fill="#ffffff" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="300" y1="346" x2="320" y2="346" stroke="#1d2430" stroke-width="3"/>
+<line x1="310" y1="346" x2="310" y2="374" stroke="#7448a8" stroke-width="2.4"/>
+<circle cx="310" cy="374" r="3.6" fill="#7448a8"/>
+<text x="326" y="341" font-size="10" fill="#4a5450">D4</text>
+<line x1="380" y1="299" x2="420" y2="299" stroke="#c47a00" stroke-width="2.4"/>
+<circle cx="380" cy="299" r="3.4" fill="#c47a00"/>
+<rect x="420" y="271" width="90" height="56" rx="5" fill="#ffffff" stroke="#9aa39c" stroke-width="1.2"/>
+<rect x="430" y="280" width="70" height="38" rx="3" fill="#f3f4f1" stroke="#d3d7d2"/>
+<text x="465" y="307" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2430">Play</text>
+<text x="424" y="268" font-size="9" fill="#4a5450">SW5</text>
+<polyline points="510,299 540,299 540,327" fill="none" stroke="#4a5450" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="530,327 550,327 540,346" fill="#ffffff" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="530" y1="346" x2="550" y2="346" stroke="#1d2430" stroke-width="3"/>
+<line x1="540" y1="346" x2="540" y2="374" stroke="#7448a8" stroke-width="2.4"/>
+<circle cx="540" cy="374" r="3.6" fill="#7448a8"/>
+<text x="556" y="341" font-size="10" fill="#4a5450">D5</text>
+<line x1="610" y1="299" x2="650" y2="299" stroke="#00808c" stroke-width="2.4"/>
+<circle cx="610" cy="299" r="3.4" fill="#00808c"/>
+<rect x="650" y="271" width="90" height="56" rx="5" fill="#ffffff" stroke="#9aa39c" stroke-width="1.2"/>
+<rect x="660" y="280" width="70" height="38" rx="3" fill="#f3f4f1" stroke="#d3d7d2"/>
+<text x="695" y="307" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2430">Next</text>
+<text x="654" y="268" font-size="9" fill="#4a5450">SW6</text>
+<polyline points="740,299 770,299 770,327" fill="none" stroke="#4a5450" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="760,327 780,327 770,346" fill="#ffffff" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="760" y1="346" x2="780" y2="346" stroke="#1d2430" stroke-width="3"/>
+<line x1="770" y1="346" x2="770" y2="374" stroke="#7448a8" stroke-width="2.4"/>
+<circle cx="770" cy="374" r="3.6" fill="#7448a8"/>
+<text x="786" y="341" font-size="10" fill="#4a5450">D6</text>
+<line x1="150" y1="469" x2="190" y2="469" stroke="#c8323f" stroke-width="2.4"/>
+<circle cx="150" cy="469" r="3.4" fill="#c8323f"/>
+<rect x="190" y="441" width="90" height="56" rx="5" fill="#ffffff" stroke="#9aa39c" stroke-width="1.2"/>
+<rect x="200" y="450" width="70" height="38" rx="3" fill="#f3f4f1" stroke="#d3d7d2"/>
+<text x="235" y="477" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2430">PgUp</text>
+<text x="194" y="438" font-size="9" fill="#4a5450">SW7</text>
+<polyline points="280,469 310,469 310,497" fill="none" stroke="#4a5450" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="300,497 320,497 310,516" fill="#ffffff" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="300" y1="516" x2="320" y2="516" stroke="#1d2430" stroke-width="3"/>
+<line x1="310" y1="516" x2="310" y2="544" stroke="#23863b" stroke-width="2.4"/>
+<circle cx="310" cy="544" r="3.6" fill="#23863b"/>
+<text x="326" y="511" font-size="10" fill="#4a5450">D7</text>
+<line x1="380" y1="469" x2="420" y2="469" stroke="#c47a00" stroke-width="2.4"/>
+<circle cx="380" cy="469" r="3.4" fill="#c47a00"/>
+<rect x="420" y="441" width="90" height="56" rx="5" fill="#ffffff" stroke="#9aa39c" stroke-width="1.2"/>
+<rect x="430" y="450" width="70" height="38" rx="3" fill="#f3f4f1" stroke="#d3d7d2"/>
+<text x="465" y="477" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2430">PgDn</text>
+<text x="424" y="438" font-size="9" fill="#4a5450">SW8</text>
+<polyline points="510,469 540,469 540,497" fill="none" stroke="#4a5450" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="530,497 550,497 540,516" fill="#ffffff" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="530" y1="516" x2="550" y2="516" stroke="#1d2430" stroke-width="3"/>
+<line x1="540" y1="516" x2="540" y2="544" stroke="#23863b" stroke-width="2.4"/>
+<circle cx="540" cy="544" r="3.6" fill="#23863b"/>
+<text x="556" y="511" font-size="10" fill="#4a5450">D8</text>
+<line x1="610" y1="469" x2="650" y2="469" stroke="#00808c" stroke-width="2.4"/>
+<circle cx="610" cy="469" r="3.4" fill="#00808c"/>
+<rect x="650" y="441" width="90" height="56" rx="5" fill="#ffffff" stroke="#9aa39c" stroke-width="1.2"/>
+<rect x="660" y="450" width="70" height="38" rx="3" fill="#f3f4f1" stroke="#d3d7d2"/>
+<text x="695" y="477" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2430">Enter</text>
+<text x="654" y="438" font-size="9" fill="#4a5450">SW9</text>
+<polyline points="740,469 770,469 770,497" fill="none" stroke="#4a5450" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="760,497 780,497 770,516" fill="#ffffff" stroke="#1d2430" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="760" y1="516" x2="780" y2="516" stroke="#1d2430" stroke-width="3"/>
+<line x1="770" y1="516" x2="770" y2="544" stroke="#23863b" stroke-width="2.4"/>
+<circle cx="770" cy="544" r="3.6" fill="#23863b"/>
+<text x="786" y="511" font-size="10" fill="#4a5450">D9</text>
+<text x="902" y="598" text-anchor="end" font-size="10.5" fill="#4a5450">Diode band (cathode) faces the row wire. Row wires hop over column wires; only dots are joints.</text>
+</svg></div>
+  <figcaption>Each key is a switch and a diode in series between its column wire and its row wire. Columns run left to right: red, amber and teal. Rows are blue, purple and green.</figcaption>
+</figure>
+
+<section class="plates">
+  <div>
+    <h2>Board edge</h2>
+    <figure>
+      <div class="sheet"><svg viewBox="0 0 330 470" role="img" aria-label="RP2040 board seen from above with the USB socket at the top. Seven pins along the bottom edge: GP14 spare, GP13 to GP11 columns, GP10 to GP8 rows." font-family="IBM Plex Mono, ui-monospace, monospace">
+<rect width="330" height="470" fill="#fbfaf6"/>
+<rect x="57" y="40" width="216" height="282" rx="4" fill="#e3e8e2" stroke="#7d8780" stroke-width="1.4"/>
+<rect x="130.0" y="31" width="70" height="46" rx="3" fill="#cfd5cf" stroke="#7d8780"/>
+<text x="165.0" y="56" text-anchor="middle" font-size="10" fill="#4a5450">USB-C</text>
+<text x="165.0" y="24" text-anchor="middle" font-size="10" fill="#4a5450">↑ back wall</text>
+<rect x="81" y="190" width="34" height="44" rx="3" fill="#f3f4f1" stroke="#9aa39c"/><text x="98" y="216" text-anchor="middle" font-size="9" fill="#4a5450">BOOT</text>
+<rect x="215" y="190" width="34" height="44" rx="3" fill="#f3f4f1" stroke="#9aa39c"/><text x="232" y="216" text-anchor="middle" font-size="9" fill="#4a5450">RESET</text>
+<text x="165.0" y="150" text-anchor="middle" font-size="10" fill="#4a5450">RP2040</text>
+<circle cx="73.56" cy="322" r="5" fill="#ffffff" stroke="#9aa39c" stroke-width="2"/>
+<line x1="73.56" y1="327" x2="73.56" y2="368" stroke="#9aa39c" stroke-width="2.4" stroke-dasharray="4 4"/>
+<text x="73.56" y="386" text-anchor="middle" font-size="13" font-weight="600" fill="#4a5450">spare</text>
+<text x="73.56" y="402" text-anchor="middle" font-size="9.5" fill="#4a5450">GP14</text>
+<circle cx="104.04" cy="322" r="5" fill="#ffffff" stroke="#c8323f" stroke-width="2"/>
+<line x1="104.04" y1="327" x2="104.04" y2="368" stroke="#c8323f" stroke-width="2.4"/>
+<text x="104.04" y="386" text-anchor="middle" font-size="13" font-weight="600" fill="#c8323f">C0</text>
+<text x="104.04" y="402" text-anchor="middle" font-size="9.5" fill="#4a5450">GP13</text>
+<circle cx="134.52" cy="322" r="5" fill="#ffffff" stroke="#c47a00" stroke-width="2"/>
+<line x1="134.52" y1="327" x2="134.52" y2="368" stroke="#c47a00" stroke-width="2.4"/>
+<text x="134.52" y="386" text-anchor="middle" font-size="13" font-weight="600" fill="#c47a00">C1</text>
+<text x="134.52" y="402" text-anchor="middle" font-size="9.5" fill="#4a5450">GP12</text>
+<circle cx="165.0" cy="322" r="5" fill="#ffffff" stroke="#00808c" stroke-width="2"/>
+<line x1="165.0" y1="327" x2="165.0" y2="368" stroke="#00808c" stroke-width="2.4"/>
+<text x="165.0" y="386" text-anchor="middle" font-size="13" font-weight="600" fill="#00808c">C2</text>
+<text x="165.0" y="402" text-anchor="middle" font-size="9.5" fill="#4a5450">GP11</text>
+<circle cx="195.48000000000002" cy="322" r="5" fill="#ffffff" stroke="#23863b" stroke-width="2"/>
+<line x1="195.48000000000002" y1="327" x2="195.48000000000002" y2="368" stroke="#23863b" stroke-width="2.4"/>
+<text x="195.48000000000002" y="386" text-anchor="middle" font-size="13" font-weight="600" fill="#23863b">R2</text>
+<text x="195.48000000000002" y="402" text-anchor="middle" font-size="9.5" fill="#4a5450">GP10</text>
+<circle cx="225.96" cy="322" r="5" fill="#ffffff" stroke="#7448a8" stroke-width="2"/>
+<line x1="225.96" y1="327" x2="225.96" y2="368" stroke="#7448a8" stroke-width="2.4"/>
+<text x="225.96" y="386" text-anchor="middle" font-size="13" font-weight="600" fill="#7448a8">R1</text>
+<text x="225.96" y="402" text-anchor="middle" font-size="9.5" fill="#4a5450">GP9</text>
+<circle cx="256.44" cy="322" r="5" fill="#ffffff" stroke="#2c5ea8" stroke-width="2"/>
+<line x1="256.44" y1="327" x2="256.44" y2="368" stroke="#2c5ea8" stroke-width="2.4"/>
+<text x="256.44" y="386" text-anchor="middle" font-size="13" font-weight="600" fill="#2c5ea8">R0</text>
+<text x="256.44" y="402" text-anchor="middle" font-size="9.5" fill="#4a5450">GP8</text>
+<text x="165.0" y="430" text-anchor="middle" font-size="10" fill="#4a5450">bottom edge, 2.54 mm pitch</text>
+</svg></div>
+      <figcaption>Seen from above, USB at the top. GP14 is the left corner pin and stays free. GP13 to GP11 are the columns, left to right as the keys sit in the case.</figcaption>
+    </figure>
+  </div>
+  <div>
+    <h2>One key</h2>
+    <figure>
+      <div class="sheet"><svg viewBox="0 0 420 190" role="img" aria-label="One key: column wire to switch to diode to row wire, diode band toward the row" font-family="IBM Plex Mono, ui-monospace, monospace">
+<rect width="420" height="190" fill="#fbfaf6"/>
+<text x="16" y="58" font-size="12" font-weight="600" fill="#c8323f">COLUMN</text>
+<line x1="16" y1="96" x2="120" y2="96" stroke="#c8323f" stroke-width="2.4"/>
+<circle cx="120" cy="96" r="4" fill="#ffffff" stroke="#1d2430" stroke-width="1.6"/>
+<line x1="120" y1="96" x2="170" y2="72" stroke="#1d2430" stroke-width="2.2"/>
+<circle cx="180" cy="96" r="4" fill="#ffffff" stroke="#1d2430" stroke-width="1.6"/>
+<text x="150" y="124" text-anchor="middle" font-size="10.5" fill="#4a5450">switch</text>
+<line x1="184" y1="96" x2="236" y2="96" stroke="#4a5450" stroke-width="2.4"/>
+<polygon points="236,82 236,110 264,96" fill="#ffffff" stroke="#1d2430" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="264" y1="80" x2="264" y2="112" stroke="#1d2430" stroke-width="3.4"/>
+<text x="250" y="132" text-anchor="middle" font-size="10.5" fill="#4a5450">1N4148</text>
+<line x1="264" y1="96" x2="404" y2="96" stroke="#2c5ea8" stroke-width="2.4"/>
+<text x="404" y="58" text-anchor="end" font-size="12" font-weight="600" fill="#2c5ea8">ROW</text>
+<text x="236" y="72" text-anchor="middle" font-size="9.5" fill="#4a5450">anode</text>
+<text x="272" y="72" font-size="9.5" fill="#4a5450">band</text>
+<text x="16" y="170" font-size="10.5" fill="#4a5450">Current flows column → switch → diode → row.</text>
+</svg></div>
+      <figcaption>Anode toward the switch, band toward the row. Nine 1N4148 diodes in total.</figcaption>
+    </figure>
+    <div class="note"><p>Solder wires to the top face of the pads only. The catch behind the board sits 0.15 mm from its rear edge, so solder on the underside could stop the board seating. Solder first, then slide the board in with the wires trailing behind.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Nets</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Net</th><th>GPIO</th><th>Keys on it</th><th style="text-align:right">Keys</th></tr></thead>
+    <tbody>
+<tr><td class="net" style="color:#c8323f">C0</td><td class="keys">GP13</td><td class="keys">Mute, Prev, PgUp</td><td class="n">3</td></tr>
+<tr><td class="net" style="color:#c47a00">C1</td><td class="keys">GP12</td><td class="keys">Vol−, Play, PgDn</td><td class="n">3</td></tr>
+<tr><td class="net" style="color:#00808c">C2</td><td class="keys">GP11</td><td class="keys">Vol+, Next, Enter</td><td class="n">3</td></tr>
+<tr><td class="net" style="color:#2c5ea8">R0</td><td class="keys">GP8</td><td class="keys">Mute, Vol−, Vol+</td><td class="n">3</td></tr>
+<tr><td class="net" style="color:#7448a8">R1</td><td class="keys">GP9</td><td class="keys">Prev, Play, Next</td><td class="n">3</td></tr>
+<tr><td class="net" style="color:#23863b">R2</td><td class="keys">GP10</td><td class="keys">PgUp, PgDn, Enter</td><td class="n">3</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Wire it</h2>
+  <ol>
+    <li>Solder one 1N4148 to one pin of every switch, band end pointing away from the switch.</li>
+    <li>Run the three column wires to the free switch pin of each key in that column.</li>
+    <li>Run the three row wires to the diode ends of the keys in that row.</li>
+    <li>Solder six wires to the board's bottom edge: GP8 to GP10 for rows, and GP13, GP12, GP11 for the columns left to right.</li>
+    <li>Check with a multimeter in continuity mode: pressing a key should connect exactly its column wire to its row wire, and nothing else.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Firmware</h2>
+  <p style="margin-bottom:10px">QMK, in <code>firmware/macropad/</code>. The matrix lives in <code>keyboard.json</code>; the keymap and boot sequence are in <code>keymaps/default/keymap.c</code>.</p>
+<pre>"matrix_pins": {
+    "cols": ["GP13", "GP12", "GP11"],
+    "rows": ["GP8", "GP9", "GP10"]
+},
+"diode_direction": "COL2ROW"
+
+// keymap.c
+KC_MUTE, KC_VOLD, KC_VOLU,
+KC_MPRV, KC_MPLY, KC_MNXT,
+KC_PGUP, KC_PGDN, KC_ENT</pre>
+  <p style="margin:14px 0 6px">To get back into the bootloader without the BOOT button, hold the three corner keys (Mute, Vol+, Enter) for 3 seconds, or hold Mute while plugging in USB.</p>
+</section>
+</div>
